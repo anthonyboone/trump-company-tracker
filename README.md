@@ -106,7 +106,7 @@ python -m pytest            # 69 tests
 ## Daily web page (GitHub Pages)
 
 The repo ships a daily-updating website: a GitHub Actions workflow
-(`.github/workflows/daily.yml`) runs every day at **04:00 UTC = 12:00 Beijing**,
+(`.github/workflows/daily.yml`) runs three times a day at **04:23 / 10:23 / 16:23 UTC** (12:23 / 18:23 / 00:23 Beijing),
 pulls Trump's Truth Social feed, runs the pipeline, builds a mobile-friendly
 static site, and deploys it to GitHub Pages. The browsable page shows **今日/最近
 提及**, **高投资相关性 (≥4)**, **近 30 天**, and an **按公司** table — each as a card

@@ -1,16 +1,22 @@
 name: daily-update
 
-# Runs every day at 04:00 UTC = 12:00 Asia/Shanghai (Beijing).
-# Also runnable on demand from the Actions tab.
+# Runs three times a day, 6 hours apart (04:23 / 10:23 / 16:23 UTC =
+# 12:23 / 18:23 / 00:23 Beijing). GitHub often starts scheduled runs hours late
+# and sometimes skips one, so extra runs keep the site from going a day stale.
+# The pipeline is incremental (data/processed/*_state.json + dedupe), so
+# repeat runs only pick up what is new. Also runnable from the Actions tab.
 on:
   schedule:
     - cron: "23 4 * * *"
+    - cron: "23 10 * * *"
+    - cron: "23 16 * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write       # commit the refreshed dataset/state back to the repo
   pages: write          # deploy to GitHub Pages
   id-token: write
+  actions: read         # list this run's artifacts before deploying
 
 # Never run two updates at once.
 concurrency:
@@ -18,13 +24,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Check out the branch tip, not the SHA the run was queued at: a run that
+      # waited behind another one would otherwise start from a commit that is
+      # already behind and its push would be rejected.
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-python@v6
         with:
@@ -52,5 +60,49 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
-      - id: deployment
+
+  # deploy-pages lists artifacts with no retry. In the same job as the upload
+  # that list sometimes returns nothing for a moment ("No artifacts named
+  # github-pages were found"), which failed runs on 2026-11-25 and 2026-12-09.
+  # A separate job plus a poll waits until the artifact API shows it.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy_retry.outputs.page_url || steps.deploy.outputs.page_url }}
+    steps:
+      - name: Wait until the Pages artifact is listed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 12); do
+            count="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" \
+              --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length')"
+            echo "attempt ${attempt}: visible github-pages artifacts=${count}"
+            if [ "${count}" = "1" ]; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "github-pages artifact was not listed for this run" >&2
+          exit 1
+
+      # Pages sometimes creates the deployment and then reports
+      # "Deployment failed, try again later" (2026-12-05, 2026-12-06).
+      # Try once more after a minute; a second failure still fails the run.
+      - id: deploy
         uses: actions/deploy-pages@v5
+        continue-on-error: true
+        with:
+          timeout: 1200000
+
+      - name: Wait before retrying the deploy
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          timeout: 1200000
