@@ -16,9 +16,9 @@ summarizes Donald Trump's public statements that mention *specific* companies**
 ## What it does
 
 For every statement that names a concrete company/brand/ticker, it extracts a
-structured record with 24 fields (exact quote, source, normalized company name,
+structured record with 23 fields (exact quote, source, normalized company name,
 ticker, sector, themes, sentiment, policy angle, an investment-relevance score,
-bilingual summaries, a confidence score, and provenance notes) and writes:
+an English summary, a confidence score, and provenance notes) and writes:
 
 - `outputs/trump_company_mentions.csv` (Excel-friendly, UTF-8 BOM)
 - `outputs/trump_company_mentions.jsonl` (one JSON object per line)
@@ -98,7 +98,7 @@ tracks the last processed post). Use `--no-merge` for a clean rebuild.
 Run the tests:
 
 ```bash
-python -m pytest            # 69 tests
+python -m pytest            # 91 tests
 ```
 
 ---
@@ -106,11 +106,18 @@ python -m pytest            # 69 tests
 ## Daily web page (GitHub Pages)
 
 The repo ships a daily-updating website: a GitHub Actions workflow
-(`.github/workflows/daily.yml`) runs three times a day at **04:23 / 10:23 / 16:23 UTC** (12:23 / 18:23 / 00:23 Beijing),
+(`.github/workflows/daily.yml`) runs three times a day at **04:23 / 10:23 / 16:23 UTC**
+(11:23 PM / 5:23 AM / 11:23 AM Eastern Standard Time; an hour later during daylight saving),
 pulls Trump's Truth Social feed, runs the pipeline, builds a mobile-friendly
-static site, and deploys it to GitHub Pages. The browsable page shows **今日/最近
-提及**, **高投资相关性 (≥4)**, **近 30 天**, and an **按公司** table — each as a card
-with the quote, sentiment, policy angle, relevance stars and a source link.
+static site, and deploys it to GitHub Pages. The page is in American English with
+US date formats (e.g. Dec 14, 2026) and an "Updated" time in US Eastern. It shows
+**Today / Latest mentions**, **High investment relevance (4+)**, **Last 30 days**,
+and a **By company** table — each mention as a card with the quote, sentiment,
+policy angle, relevance stars and a source link. Stored dates are ISO
+`YYYY-MM-DD` calendar days in US Eastern time (America/New_York, so daylight
+saving is followed); Truth Social posts are dated by when they were posted in
+Eastern time, and "today" / last 7 / last 30 days count from the Eastern date of
+the run. White House remarks keep the date printed on the transcript.
 
 **Data source.** Trump has no official Truth Social API, so we consume a free,
 auto-updating public mirror of his timeline (`fetch_truth_social.py`). These are
@@ -210,7 +217,7 @@ The pipeline will then resolve tickers for companies not in the alias table.
 exact_quote, quote_context_before, quote_context_after, mentioned_company_raw,
 normalized_company_name, ticker_if_public, exchange_if_public, company_status,
 sector, theme_tags, sentiment_toward_company, policy_angle,
-investment_relevance_score, summary_zh, summary_en, confidence_score, notes`
+investment_relevance_score, summary_en, confidence_score, notes`
 
 **Investment-relevance rubric** (`investment_relevance_score`):
 

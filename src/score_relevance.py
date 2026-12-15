@@ -1,5 +1,5 @@
 """Heuristic enrichment: theme tags, policy angle, sentiment, relevance &
-confidence scores, and bilingual one-line summaries.
+confidence scores, and a one-line English summary.
 
 These are transparent keyword/rule heuristics, NOT a model. They give a
 consistent first pass that an analyst can override (via ``source['overrides']``
@@ -207,26 +207,29 @@ def score_confidence(mention: Mention, source: dict | None = None) -> int:
 # --------------------------------------------------------------------------- #
 # Summaries
 # --------------------------------------------------------------------------- #
-_SENTI_ZH = {"positive": "正面", "negative": "负面", "neutral": "中性", "mixed": "褒贬不一"}
-_POLICY_ZH = {
-    "government_contract": "政府采购/合同",
-    "tariff": "关税",
-    "buy_american": "买美国货",
-    "national_security": "国家安全",
-    "manufacturing_reshoring": "制造业回流",
-    "deregulation": "放松管制",
-    "export_control": "出口管制",
-    "defense_spending": "国防开支",
-    "tax_credit": "税收抵免/补贴",
-    "unknown": "政策含义不明确",
+# American English display labels for the site and report. Data values stay
+# snake_case; these only change how values are shown.
+SENTI_EN = {"positive": "Positive", "negative": "Negative", "neutral": "Neutral",
+            "mixed": "Mixed"}
+POLICY_EN = {
+    "government_contract": "Government contract",
+    "tariff": "Tariffs",
+    "buy_american": "Buy American",
+    "national_security": "National security",
+    "manufacturing_reshoring": "Manufacturing reshoring",
+    "deregulation": "Deregulation",
+    "export_control": "Export controls",
+    "defense_spending": "Defense spending",
+    "tax_credit": "Tax credits / subsidies",
+    "unknown": "Policy angle unclear",
 }
-_TYPE_ZH = {
-    "white_house": "白宫官方讲话",
-    "social_media": "社交媒体发帖",
-    "video_transcript": "视频转写",
-    "news": "新闻报道引语",
-    "company_release": "公司新闻稿引语",
-    "other": "其他来源",
+TYPE_EN = {
+    "white_house": "White House remarks",
+    "social_media": "Social media post",
+    "video_transcript": "Video transcript",
+    "news": "News quote",
+    "company_release": "Company press release",
+    "other": "Other source",
 }
 
 
@@ -235,16 +238,8 @@ def _short(text: str, n: int = 140) -> str:
     return text if len(text) <= n else text[: n - 1] + "…"
 
 
-def make_summaries(mention: Mention) -> tuple[str, str]:
-    ticker = f"，{mention.ticker_if_public}" if mention.ticker_if_public else ""
-    zh = (
-        f"{mention.date or '日期不详'}，特朗普在{_TYPE_ZH.get(mention.source_type, '某来源')}"
-        f"中{_SENTI_ZH.get(mention.sentiment_toward_company, '中性')}提及"
-        f"{mention.normalized_company_name}{ticker}；政策角度：{_POLICY_ZH.get(mention.policy_angle, '不明确')}"
-        f"，主题：{'/'.join(mention.theme_tags)}。原话：「{_short(mention.exact_quote)}」"
-        f"（投资相关性 {mention.investment_relevance_score}/5）。"
-    )
-    en = (
+def make_summary(mention: Mention) -> str:
+    return (
         f"On {mention.date or 'n/a'}, Trump made a "
         f"{mention.sentiment_toward_company} reference to "
         f"{mention.normalized_company_name}"
@@ -255,7 +250,6 @@ def make_summaries(mention: Mention) -> tuple[str, str]:
         f"Quote: \"{_short(mention.exact_quote)}\" "
         f"(investment relevance {mention.investment_relevance_score}/5)."
     )
-    return zh, en
 
 
 # --------------------------------------------------------------------------- #
@@ -282,6 +276,6 @@ def enrich_scoring(mention: Mention, source: dict | None = None) -> Mention:
     if not is_preset("confidence_score"):
         mention.confidence_score = score_confidence(mention, source)
 
-    # Summaries always regenerated from the (now final) fields.
-    mention.summary_zh, mention.summary_en = make_summaries(mention)
+    # Summary always regenerated from the (now final) fields.
+    mention.summary_en = make_summary(mention)
     return mention

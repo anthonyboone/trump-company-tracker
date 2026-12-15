@@ -17,7 +17,7 @@ trades:
     company: "Dell Technologies Inc."
     action: buy
     amount: "$1M–$5M"
-    note: "早于 5 月白宫『go out and buy a Dell』背书,且 Dell 5/27 拿下 ~$9.7B Pentagon 合同"
+    note: "Came before his May White House 'go out and buy a Dell' endorsement; Dell then won a ~$9.7B Pentagon contract on May 27"
     source_url: "https://www.cnbc.com/2026/05/15/trump-stock-trade-tech-oge.html"
 
   - date: 2026-03-02
@@ -26,7 +26,7 @@ trades:
     action: buy
     amount: "$1M–$5M"
     unsolicited: true
-    note: "3 月共买入约 $2M–$7.2M(含 5 笔 unsolicited);与其力挺『Apple $500B 美国投资』同期"
+    note: "About $2M–$7.2M bought in March in total (including 5 unsolicited trades), in the same period he was promoting Apple's '$500B US investment'"
     source_url: "https://www.cnbc.com/2026/05/15/trump-stock-trade-tech-oge.html"
 
   - date: 2026-03-25
@@ -35,15 +35,15 @@ trades:
     action: buy
     amount: "$50K–$100K"
     unsolicited: true
-    note: "次日在 Fox 称 Micron 是『最火的公司之一』"
+    note: "The next day he called Micron 'one of the hottest companies' on Fox"
     source_url: "https://lasvegassun.com/news/2026/may/16/trump-draws-ethics-scrutiny-over-aggressive-big-te/"
 
   - date: 2026-02-10
     ticker: PLTR
     company: "Palantir Technologies Inc."
     action: sell
-    amount: "至多 $5M"
-    note: "2 月起两周内多笔卖出;Q1 另有买入 $247K–$630K。此前曾在 Truth Social 力挺 Palantir"
+    amount: "Up to $5M"
+    note: "Several sales over two weeks starting in February; he also bought $247K–$630K in Q1. He had earlier promoted Palantir on Truth Social"
     source_url: "https://www.cnbc.com/2026/05/15/trump-palantir-stock-truth-social.html"
 
   - date: 2026-02-10
@@ -51,7 +51,7 @@ trades:
     company: "Microsoft Corporation"
     action: sell
     amount: "$5M–$25M"
-    note: "2/10 当日大举卖出 MSFT/AMZN/META,为 Q1 四大卖单之列"
+    note: "Large sales of MSFT, AMZN and META on Feb 10, among his four biggest sales of Q1"
     source_url: "https://www.capitoltrades.com/articles/3700-trades-half-a-billion-dollars-inside-trump-s-q1-stock-spree-2026-05-18"
 
   - date: 2026-02-10
@@ -59,7 +59,7 @@ trades:
     company: "Amazon.com, Inc."
     action: sell
     amount: "$5M–$25M"
-    note: "2/10 四大卖单之列"
+    note: "Among his four biggest sales of Q1, on Feb 10"
     source_url: "https://www.capitoltrades.com/articles/3700-trades-half-a-billion-dollars-inside-trump-s-q1-stock-spree-2026-05-18"
 
   - date: 2026-02-10
@@ -67,23 +67,23 @@ trades:
     company: "Meta Platforms, Inc."
     action: sell
     amount: "$5M–$25M"
-    note: "2/10 四大卖单之列"
+    note: "Among his four biggest sales of Q1, on Feb 10"
     source_url: "https://www.capitoltrades.com/articles/3700-trades-half-a-billion-dollars-inside-trump-s-q1-stock-spree-2026-05-18"
 
   - date: 2026-02-01
-    date_note: "2026 年 2 月"
+    date_note: "February 2026"
     ticker: NVDA
     company: "NVIDIA Corporation"
     action: buy
     amount: "$1M–$5M"
-    note: "软件/科技股回调期间逢低买入"
+    note: "Bought on the dip during the software and tech stock pullback"
     source_url: "https://www.cnbc.com/2026/05/15/trump-stock-trade-tech-oge.html"
 
   - date: 2026-01-15
-    date_note: "2026 Q1 初"
+    date_note: "Early Q1 2026"
     ticker: ORCL
     company: "Oracle Corporation"
     action: buy
-    amount: "数百万美元"
-    note: "买入时点与其政府帮 Oracle 推进 TikTok 美国运营协议大致同期"
+    amount: "Several million dollars"
+    note: "Bought around the time his administration was helping Oracle move the TikTok US operations deal forward"
     source_url: "https://www.cnbc.com/2026/05/15/trump-stock-trade-tech-oge.html"

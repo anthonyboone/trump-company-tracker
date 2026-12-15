@@ -28,6 +28,7 @@ import re
 from pathlib import Path
 
 from src.config import DEFAULT_SPEAKER, PROCESSED_DIR, RAW_DIR
+from src.us_format import eastern_date
 
 FEED_URLS = [
     "https://ix.cnn.io/data/truth-social/truth_archive.json",
@@ -126,7 +127,7 @@ def post_to_source(post: dict) -> dict | None:
         return None  # link/image-only post, nothing to quote
     pid = str(post.get("id", "")).strip()
     created = post.get("created_at", "") or ""
-    date = created[:10]
+    date = eastern_date(created)  # calendar day in US Eastern time
     url = post.get("url") or (f"https://trumpstruth.org/statuses/{pid}" if pid else "")
     return {
         "id": f"ts-{pid}" if pid else f"ts-{date}",
@@ -199,3 +200,59 @@ def get_sources(
                     "updated_at": dt.datetime.now(dt.timezone.utc)
                     .strftime("%Y-%m-%dT%H:%M:%SZ")})
     return sources
+
+
+# --------------------------------------------------------------------------- #
+# One-time move of stored post dates from UTC to US Eastern
+# --------------------------------------------------------------------------- #
+_POST_URL = re.compile(r"^https://truthsocial\.com/@[^/]+/(\d{15,20})/?$")
+
+
+def _post_utc_time(url: str) -> dt.datetime | None:
+    """Posting time encoded in a truthsocial.com post id (Mastodon-style id)."""
+    m = _POST_URL.match(url or "")
+    if not m:
+        return None
+    ms = int(m.group(1)) >> 16  # the top bits are milliseconds since 1970
+    try:
+        return dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc)
+    except (OverflowError, OSError, ValueError):
+        return None
+
+
+def migrate_to_eastern_dates(mentions) -> int:
+    """Re-date Truth Social records that still carry the old UTC calendar day.
+
+    Older runs stored ``created_at[:10]`` (UTC). A record is moved only when
+    its stored date equals the UTC day decoded from its post id, so the change
+    is safe to run on every load: records already on the Eastern day, and any
+    record whose id cannot be decoded, are left alone. The date also feeds the
+    record id, the "Truth Social post (date)" title, the English summary and
+    provenance notes, so those are updated with it. Returns # records moved.
+    """
+    moved: dict[str, tuple[str, str]] = {}  # url -> (old date, new date)
+    n = 0
+    for m in mentions:
+        utc = _post_utc_time(m.source_url)
+        if utc is None or m.date != utc.date().isoformat():
+            continue
+        new = eastern_date(utc.isoformat())
+        if new == m.date:
+            continue
+        old = m.date
+        moved[m.source_url] = (old, new)
+        m.date = new
+        if m.source_title == f"Truth Social post ({old})":
+            m.source_title = f"Truth Social post ({new})"
+        if m.summary_en.startswith(f"On {old},"):
+            m.summary_en = f"On {new}," + m.summary_en[len(f"On {old},"):]
+        m.id = ""
+        m.ensure_id()
+        n += 1
+    if moved:
+        for m in mentions:
+            for url, (old, new) in moved.items():
+                stale = f"Truth Social post ({old}) ({url})"
+                if stale in (m.notes or ""):
+                    m.notes = m.notes.replace(stale, f"Truth Social post ({new}) ({url})")
+    return n
