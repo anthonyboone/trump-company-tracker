@@ -26,6 +26,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A hung archive download would otherwise hold the runner for 6 hours and
+    # block the next scheduled runs behind the concurrency group.
+    timeout-minutes: 20
     steps:
       # Check out the branch tip, not the SHA the run was queued at: a run that
       # waited behind another one would otherwise start from a commit that is
@@ -68,6 +71,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # Room for both 20-minute deploy-pages attempts plus the wait; a normal
+    # deploy takes a few minutes.
+    timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deploy_retry.outputs.page_url || steps.deploy.outputs.page_url }}
