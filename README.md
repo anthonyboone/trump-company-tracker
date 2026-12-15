@@ -98,7 +98,7 @@ tracks the last processed post). Use `--no-merge` for a clean rebuild.
 Run the tests:
 
 ```bash
-python -m pytest            # 69 tests
+python -m pytest            # 91 tests
 ```
 
 ---
@@ -106,11 +106,16 @@ python -m pytest            # 69 tests
 ## Daily web page (GitHub Pages)
 
 The repo ships a daily-updating website: a GitHub Actions workflow
-(`.github/workflows/daily.yml`) runs three times a day at **04:23 / 10:23 / 16:23 UTC** (12:23 / 18:23 / 00:23 Beijing),
+(`.github/workflows/daily.yml`) runs three times a day at **04:23 / 10:23 / 16:23 UTC**
+(11:23 PM / 5:23 AM / 11:23 AM Eastern Standard Time; an hour later during daylight saving),
 pulls Trump's Truth Social feed, runs the pipeline, builds a mobile-friendly
-static site, and deploys it to GitHub Pages. The browsable page shows **今日/最近
-提及**, **高投资相关性 (≥4)**, **近 30 天**, and an **按公司** table — each as a card
-with the quote, sentiment, policy angle, relevance stars and a source link.
+static site, and deploys it to GitHub Pages. The page is in American English with
+US date formats (e.g. Dec 14, 2026) and an "Updated" time in US Eastern. It shows
+**Today / Latest mentions**, **High investment relevance (4+)**, **Last 30 days**,
+and a **By company** table — each mention as a card with the quote, sentiment,
+policy angle, relevance stars and a source link. The data itself is unchanged:
+stored dates stay ISO `YYYY-MM-DD` (statement dates as published, UTC), and the
+`summary_zh` / `exact_quote_zh` fields are still filled but no longer shown on the page.
 
 **Data source.** Trump has no official Truth Social API, so we consume a free,
 auto-updating public mirror of his timeline (`fetch_truth_social.py`). These are

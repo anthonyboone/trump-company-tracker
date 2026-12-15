@@ -230,6 +230,32 @@ _TYPE_ZH = {
 }
 
 
+# American English display labels for the site and report. Data values stay
+# snake_case and summary_zh is unchanged; these only change how values are shown.
+SENTI_EN = {"positive": "Positive", "negative": "Negative", "neutral": "Neutral",
+            "mixed": "Mixed"}
+POLICY_EN = {
+    "government_contract": "Government contract",
+    "tariff": "Tariffs",
+    "buy_american": "Buy American",
+    "national_security": "National security",
+    "manufacturing_reshoring": "Manufacturing reshoring",
+    "deregulation": "Deregulation",
+    "export_control": "Export controls",
+    "defense_spending": "Defense spending",
+    "tax_credit": "Tax credits / subsidies",
+    "unknown": "Policy angle unclear",
+}
+TYPE_EN = {
+    "white_house": "White House remarks",
+    "social_media": "Social media post",
+    "video_transcript": "Video transcript",
+    "news": "News quote",
+    "company_release": "Company press release",
+    "other": "Other source",
+}
+
+
 def _short(text: str, n: int = 140) -> str:
     text = re.sub(r"\s+", " ", text).strip()
     return text if len(text) <= n else text[: n - 1] + "…"
