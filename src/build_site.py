@@ -33,6 +33,7 @@ _CSS = """
 :root{--bg:#0f1115;--card:#1a1d24;--ink:#e8eaed;--muted:#9aa0aa;--line:#2a2e37;
 --pos:#2ea043;--neg:#e5534b;--neu:#6b7280;--mix:#d2992b;--accent:#4c8bf5;}
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{margin:0;background:var(--bg);color:var(--ink);
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",
 Arial,sans-serif;line-height:1.55;}
@@ -44,18 +45,22 @@ h1{font-size:18px;margin:0;}
 .upd{color:var(--muted);font-size:12px;}
 h2{font-size:16px;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);}
 .note{color:var(--muted);font-size:12.5px;}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0;}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;
-padding:10px 14px;flex:1;min-width:120px;}
+padding:10px 14px;min-width:0;}
 .stat .n{font-size:22px;font-weight:700;}
 .stat .l{color:var(--muted);font-size:12px;}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
 padding:14px 16px;margin:10px 0;}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.co{font-weight:700;font-size:15px;}
+.who{flex:1 1 0;min-width:0;}
+.who>*{display:inline-block;vertical-align:middle;margin-right:8px;}
+.who>*:last-child{margin-right:0;}
+.co{font-weight:700;font-size:15px;overflow-wrap:anywhere;}
+.who>.co{display:inline;}
 .tk{font:600 11px/1 ui-monospace,monospace;background:#11141a;border:1px solid var(--line);
 color:var(--accent);padding:3px 6px;border-radius:6px;}
-.date{color:var(--muted);font-size:12px;margin-left:auto;}
+.date{color:var(--muted);font-size:12px;margin-left:auto;flex:none;white-space:nowrap;}
 .badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid transparent;}
 .pos{background:rgba(46,160,67,.15);color:#5fd97a;}
 .neg{background:rgba(229,83,75,.15);color:#ff8079;}
@@ -65,9 +70,10 @@ color:var(--accent);padding:3px 6px;border-radius:6px;}
 padding:2px 7px;border-radius:6px;}
 .stars{color:#e9bd64;font-size:12px;letter-spacing:1px;}
 blockquote{margin:10px 0 8px;padding:8px 12px;border-left:3px solid var(--accent);
-background:#11141a;border-radius:0 8px 8px 0;font-size:14px;}
+background:#11141a;border-radius:0 8px 8px 0;font-size:14px;overflow-wrap:anywhere;}
 a{color:var(--accent);text-decoration:none;} a:hover{text-decoration:underline;}
-.src{font-size:12px;}
+.src{font-size:12px;display:inline-block;padding:8px 6px;margin:-8px -6px;}
+.note{overflow-wrap:anywhere;}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;display:block;
 overflow-x:auto;}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;}
@@ -77,6 +83,30 @@ padding:12px 14px;font-size:12.5px;margin:16px 0;}
 footer{margin-top:36px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);
 padding-top:16px;}
 .empty{color:var(--muted);padding:8px 0;}
+/* Phones: two stat tiles per row, and the company table becomes one
+   stacked block per company so no column hides off the right edge. */
+@media (max-width:600px){
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+header{padding:10px 16px;}
+h1{font-size:17px;}
+blockquote{font-size:15px;}
+.src{font-size:13px;}
+footer a{padding:8px 0;}
+table.cos{display:block;overflow:visible;font-size:14px;}
+table.cos thead{display:none;}
+table.cos tbody,table.cos tr{display:block;}
+table.cos tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;
+row-gap:2px;align-items:baseline;background:var(--card);border:1px solid var(--line);
+border-radius:10px;padding:10px 12px;margin:8px 0;}
+table.cos td{display:block;padding:0;border:0;white-space:normal;overflow-wrap:anywhere;}
+table.cos td::before{content:attr(data-label) " ";color:var(--muted);}
+table.cos td.cn{grid-column:1/3;font-weight:700;font-size:15px;}
+table.cos td.tc{font:600 12px/1.4 ui-monospace,monospace;color:var(--accent);text-align:right;}
+table.cos td.cn::before,table.cos td.tc::before{content:none;}
+table.cos td.lm{grid-column:2/4;text-align:right;white-space:nowrap;}
+table.cos td.tr{grid-column:1/-1;}
+table.cos td.tr.none{display:none;}
+}
 """
 
 
@@ -107,7 +137,7 @@ def _card(m: Mention) -> str:
            if m.source_url else "")
     return f"""<div class="card">
   <div class="row">
-    <span class="co">{_esc(m.normalized_company_name)}</span>{ticker}
+    <span class="who"><span class="co">{_esc(m.normalized_company_name)}</span>{ticker}</span>
     <span class="date">{_esc(us_date(m.date))}</span>
   </div>
   <div class="row" style="margin-top:6px">
@@ -132,8 +162,7 @@ def _trade_card(t) -> str:
            if t.source_url else "")
     return f"""<div class="card">
   <div class="row">
-    <span class="badge {cls}">{label}</span>
-    <span class="co">{_esc(t.company)}</span>{tk}
+    <span class="who"><span class="badge {cls}">{label}</span><span class="co">{_esc(t.company)}</span>{tk}</span>
     <span class="date">{_esc(t.date_note or us_date(t.date))}</span>
   </div>
   <div class="row" style="margin-top:6px"><span class="chip">Amount {_esc(t.amount)}</span>{uns}</div>
@@ -237,18 +266,21 @@ def build_html(mentions: list[Mention], run_date: dt.date | None = None,
     for t in trades:
         trades_by_co.setdefault(t.company, []).append(t)
     A("<h2>By company (mentions and Trump's trades)</h2>")
-    A("<table><tr><th>Company</th><th>Ticker</th><th>Mentions</th><th>Last mention</th>"
-      "<th>Trump's trades (OGE)</th></tr>")
+    A('<table class="cos"><thead><tr><th>Company</th><th>Ticker</th><th>Mentions</th>'
+      "<th>Last mention</th><th>Trump's trades (OGE)</th></tr></thead><tbody>")
     for name, cnt in counter.most_common():
         tl = trades_by_co.get(name, [])
         tcell = "; ".join(
             f'{"🟢 Buy" if x.action == "buy" else "🔴 Sell"} {_esc(x.amount)} · '
             f'{_esc(x.date_note or us_date(x.date))}'
             for x in tl) or "—"
-        A(f"<tr><td>{_esc(name)}</td><td>{_esc(ticker_of.get(name,'') or '—')}</td>"
-          f"<td>{cnt:,}</td><td>{_esc(us_date(last_of[name]) if name in last_of else '')}</td>"
-          f"<td>{tcell}</td></tr>")
-    A("</table>")
+        A(f'<tr><td class="cn">{_esc(name)}</td>'
+          f'<td class="tc">{_esc(ticker_of.get(name,"") or "—")}</td>'
+          f'<td data-label="Mentions">{cnt:,}</td>'
+          f'<td class="lm" data-label="Last">'
+          f'{_esc(us_date(last_of[name]) if name in last_of else "")}</td>'
+          f'<td class="tr{"" if tl else " none"}" data-label="Trump\'s trades:">{tcell}</td></tr>')
+    A("</tbody></table>")
 
     A('<footer>'
       'Sources: Trump\'s public Truth Social archive and White House remarks '
