@@ -1,7 +1,8 @@
-"""US display formats for the site and report (American English, US Eastern).
+"""US formats for the site, report and dataset (American English, US Eastern).
 
-Display only: stored dates in the dataset stay ISO ``YYYY-MM-DD`` and every
-calculation (today, last 7 / 30 days) still uses the same dates as before.
+Stored dates stay ISO ``YYYY-MM-DD``. They are calendar days in US Eastern time
+(America/New_York, so daylight saving is followed), and "today" / last 7 / last
+30 days are counted from the Eastern date of the run.
 """
 from __future__ import annotations
 
@@ -52,3 +53,19 @@ def us_timestamp(now: dt.datetime | None = None) -> str:
     hour = t.hour % 12 or 12
     zone = "ET" if EASTERN else "UTC"
     return f"{us_date(t)}, {hour}:{t:%M} {'AM' if t.hour < 12 else 'PM'} {zone}"
+
+
+def eastern_date(timestamp: str) -> str:
+    """ISO timestamp (``2026-12-15T02:30:00.000Z``) -> its US Eastern date ``2026-12-14``.
+
+    A timestamp without a zone is taken as UTC. Unparseable text falls back to
+    its first ten characters, which is what the pipeline stored before.
+    """
+    s = str(timestamp or "").strip()
+    try:
+        t = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return s[:10]
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=dt.timezone.utc)
+    return now_eastern(t).date().isoformat()

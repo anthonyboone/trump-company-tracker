@@ -15,7 +15,6 @@ def _mentions():
     return [
         Mention(date="2026-12-14", normalized_company_name="Dell Technologies Inc.",
                 ticker_if_public="DELL", exact_quote="Go out and buy a Dell.",
-                exact_quote_zh="出去买一台戴尔。", summary_zh="中文摘要",
                 source_type="social_media", sentiment_toward_company="positive",
                 policy_angle="buy_american", theme_tags=["consumer"],
                 investment_relevance_score=4, confidence_score=5,

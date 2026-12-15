@@ -32,7 +32,6 @@ from src.generate_report import write_report
 from src.models import Mention
 from src.normalize_companies import CompanyResolver
 from src.score_relevance import enrich_scoring
-from src.translate import translate_mentions
 from src.trades import load_trades
 
 
@@ -136,18 +135,20 @@ def run(
     existing = load_existing(jsonl_out) if merge else []
     if existing:
         print(f"[pipeline] merging with {len(existing)} existing record(s)")
-    deduped = dedupe(existing + new_mentions)
+    combined = existing + new_mentions
+    # Dates are US Eastern days; re-date any Truth Social record still on the
+    # old UTC day (older dataset rows, or a hand-dated curated source).
+    n_moved = fetch_truth_social.migrate_to_eastern_dates(combined)
+    if n_moved:
+        print(f"[pipeline] moved {n_moved} Truth Social record(s) from UTC "
+              "to US Eastern dates")
+    deduped = dedupe(combined)
 
     if min_confidence > 1:
         before = len(deduped)
         deduped = [m for m in deduped if m.confidence_score >= min_confidence]
         print(f"[pipeline] confidence filter (>= {min_confidence}): "
               f"{before} -> {len(deduped)}")
-
-    # 3b) Chinese translation of each quote (cached; only new quotes hit network)
-    n_translated = translate_mentions(deduped)
-    if n_translated:
-        print(f"[pipeline] translated {n_translated} new quote(s) to Chinese")
 
     # 4) write outputs
     csv_out = outputs_dir / config.CSV_OUT.name

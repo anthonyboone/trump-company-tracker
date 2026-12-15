@@ -1,7 +1,8 @@
 name: daily-update
 
 # Runs three times a day, 6 hours apart (04:23 / 10:23 / 16:23 UTC =
-# 12:23 / 18:23 / 00:23 Beijing). GitHub often starts scheduled runs hours late
+# 11:23 PM / 5:23 AM / 11:23 AM Eastern Standard Time, an hour later during
+# daylight saving; cron is always UTC). GitHub often starts scheduled runs hours late
 # and sometimes skips one, so extra runs keep the site from going a day stale.
 # The pipeline is incremental (data/processed/*_state.json + dedupe), so
 # repeat runs only pick up what is new. Also runnable from the Actions tab.
@@ -55,7 +56,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No data changes to commit."
           else
-            git commit -m "chore: daily update $(date -u +%F)"
+            git commit -m "chore: daily update $(TZ=America/New_York date +%F)"
             git push
           fi
 

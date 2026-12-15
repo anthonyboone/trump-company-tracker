@@ -14,7 +14,7 @@ from pathlib import Path
 from src.config import BASE_DIR
 from src.models import Mention
 from src.score_relevance import POLICY_EN, SENTI_EN, TYPE_EN
-from src.us_format import us_date, us_timestamp
+from src.us_format import now_eastern, us_date, us_timestamp
 
 SITE_DIR = BASE_DIR / "site"
 
@@ -145,9 +145,9 @@ def _trade_card(t) -> str:
 def build_html(mentions: list[Mention], run_date: dt.date | None = None,
                trades: list | None = None,
                generated_at: dt.datetime | None = None) -> str:
-    # run_date (UTC) still drives "today" / last 7 / last 30 days, as before;
-    # generated_at is only the "Updated" stamp, shown in US Eastern time.
-    run_date = run_date or dt.datetime.utcnow().date()
+    # run_date drives "today" / last 7 / last 30 days, counted from the US
+    # Eastern date of the run; generated_at is the "Updated" stamp (Eastern).
+    run_date = run_date or now_eastern(generated_at).date()
     trades = trades or []
     dated = [(m, _parse_date(m.date)) for m in mentions]
     dated = [(m, d) for m, d in dated if d]
@@ -253,7 +253,7 @@ def build_html(mentions: list[Mention], run_date: dt.date | None = None,
     A('<footer>'
       'Sources: Trump\'s public Truth Social archive and White House remarks '
       '(checked three times a day), plus hand-verified sources. Dates are the '
-      'statement dates as published (UTC).'
+      'statement dates in US Eastern time.'
       ' · <a href="data.jsonl" download>Download the raw data (JSONL)</a>'
       f'<div class="disc" style="margin-top:12px">{_esc(DISCLAIMER)}</div>'
       '</footer>')

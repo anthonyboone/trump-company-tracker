@@ -149,8 +149,8 @@ def test_enrich_scoring_fills_all_fields():
     assert m.policy_angle == "manufacturing_reshoring"
     assert m.investment_relevance_score == 5
     assert m.confidence_score == 5
-    assert m.summary_zh and m.summary_en
-    assert "TSM" in m.summary_zh
+    assert m.summary_en.startswith("On ")
+    assert "TSM" in m.summary_en
 
 
 def test_overrides_are_respected():

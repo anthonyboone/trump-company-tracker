@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from src.config import POLICY_ANGLES, REPORT_OUT, THEME_TAGS
 from src.models import Mention
 from src.score_relevance import POLICY_EN, SENTI_EN
-from src.us_format import us_date, us_month, us_timestamp
+from src.us_format import now_eastern, us_date, us_month, us_timestamp
 
 DISCLAIMER = (
     "> **Disclaimer:** This report only collects Donald Trump's public statements "
@@ -79,7 +79,7 @@ def _parse_date(s: str) -> dt.date | None:
 
 
 def build_report(mentions: list[Mention], today: dt.date | None = None) -> str:
-    today = today or dt.date.today()
+    today = today or now_eastern().date()  # the run's date in US Eastern time
     total = len(mentions)
     lines: list[str] = []
     add = lines.append

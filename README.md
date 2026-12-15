@@ -16,9 +16,9 @@ summarizes Donald Trump's public statements that mention *specific* companies**
 ## What it does
 
 For every statement that names a concrete company/brand/ticker, it extracts a
-structured record with 24 fields (exact quote, source, normalized company name,
+structured record with 23 fields (exact quote, source, normalized company name,
 ticker, sector, themes, sentiment, policy angle, an investment-relevance score,
-bilingual summaries, a confidence score, and provenance notes) and writes:
+an English summary, a confidence score, and provenance notes) and writes:
 
 - `outputs/trump_company_mentions.csv` (Excel-friendly, UTF-8 BOM)
 - `outputs/trump_company_mentions.jsonl` (one JSON object per line)
@@ -113,9 +113,11 @@ static site, and deploys it to GitHub Pages. The page is in American English wit
 US date formats (e.g. Dec 14, 2026) and an "Updated" time in US Eastern. It shows
 **Today / Latest mentions**, **High investment relevance (4+)**, **Last 30 days**,
 and a **By company** table — each mention as a card with the quote, sentiment,
-policy angle, relevance stars and a source link. The data itself is unchanged:
-stored dates stay ISO `YYYY-MM-DD` (statement dates as published, UTC), and the
-`summary_zh` / `exact_quote_zh` fields are still filled but no longer shown on the page.
+policy angle, relevance stars and a source link. Stored dates are ISO
+`YYYY-MM-DD` calendar days in US Eastern time (America/New_York, so daylight
+saving is followed); Truth Social posts are dated by when they were posted in
+Eastern time, and "today" / last 7 / last 30 days count from the Eastern date of
+the run. White House remarks keep the date printed on the transcript.
 
 **Data source.** Trump has no official Truth Social API, so we consume a free,
 auto-updating public mirror of his timeline (`fetch_truth_social.py`). These are
@@ -215,7 +217,7 @@ The pipeline will then resolve tickers for companies not in the alias table.
 exact_quote, quote_context_before, quote_context_after, mentioned_company_raw,
 normalized_company_name, ticker_if_public, exchange_if_public, company_status,
 sector, theme_tags, sentiment_toward_company, policy_angle,
-investment_relevance_score, summary_zh, summary_en, confidence_score, notes`
+investment_relevance_score, summary_en, confidence_score, notes`
 
 **Investment-relevance rubric** (`investment_relevance_score`):
 
