@@ -1,6 +1,6 @@
 # Trump Company Mention Tracker — Research Report
 
-*Generated Dec 22, 2026, 12:37 PM ET | Total records: **237***
+*Generated Dec 22, 2026, 4:34 PM ET | Total records: **244***
 
 > **Disclaimer:** This report only collects Donald Trump's public statements that name specific companies, tracked as *attention and policy signals* for investment research. **Trump's statements are not a recommendation to buy or sell anything.** There is often a wide gap between what he says and actual orders, contracts, earnings and valuations, and his positions can reverse. Verify any investment decision independently against filings, orders, cash flow, valuation and industry fundamentals. The data is extracted by heuristic rules and can be wrong; check `exact_quote` and `source_url` before relying on it.
 
@@ -13,7 +13,7 @@
 | 2016 | 1 |
 | 2024 | 4 |
 | 2025 | 22 |
-| 2026 | 210 |
+| 2026 | 217 |
 
 **By month:**
 
@@ -40,7 +40,7 @@
 | September 2026 | 30 |
 | October 2026 | 33 |
 | November 2026 | 5 |
-| December 2026 | 3 |
+| December 2026 | 10 |
 
 ## 2. Most-mentioned companies (Top 20)
 
@@ -48,32 +48,32 @@
 | --- | --- | --- | --- |
 | 1 | The Boeing Company | BA | 30 |
 | 2 | Apple Inc. | AAPL | 27 |
-| 3 | Intel Corporation | INTC | 24 |
-| 4 | NVIDIA Corporation | NVDA | 23 |
-| 5 | Alphabet Inc. (Google) | GOOGL | 19 |
+| 3 | NVIDIA Corporation | NVDA | 24 |
+| 4 | Intel Corporation | INTC | 24 |
+| 5 | Alphabet Inc. (Google) | GOOGL | 20 |
 | 6 | Dell Technologies Inc. | DELL | 18 |
 | 7 | General Motors Company | GM | 17 |
 | 8 | Micron Technology, Inc. | MU | 13 |
 | 9 | United States Steel Corporation | X | 8 |
-| 10 | SpaceX | — | 7 |
-| 11 | Meta Platforms, Inc. | META | 6 |
-| 12 | Lockheed Martin Corporation | LMT | 6 |
-| 13 | Anthropic | — | 6 |
-| 14 | Taiwan Semiconductor Manufacturing Company (TSMC) | TSM | 5 |
-| 15 | Microsoft Corporation | MSFT | 5 |
-| 16 | International Business Machines (IBM) | IBM | 4 |
-| 17 | Tesla, Inc. | TSLA | 3 |
-| 18 | Advanced Micro Devices, Inc. | AMD | 3 |
-| 19 | Amazon.com, Inc. | AMZN | 3 |
-| 20 | The Coca-Cola Company | KO | 2 |
+| 10 | Meta Platforms, Inc. | META | 7 |
+| 11 | Anthropic | — | 7 |
+| 12 | SpaceX | — | 7 |
+| 13 | Microsoft Corporation | MSFT | 6 |
+| 14 | Lockheed Martin Corporation | LMT | 6 |
+| 15 | Taiwan Semiconductor Manufacturing Company (TSMC) | TSM | 5 |
+| 16 | Amazon.com, Inc. | AMZN | 4 |
+| 17 | International Business Machines (IBM) | IBM | 4 |
+| 18 | Tesla, Inc. | TSLA | 3 |
+| 19 | Advanced Micro Devices, Inc. | AMD | 3 |
+| 20 | OpenAI | — | 2 |
 
 ## 3. Sentiment (sentiment_toward_company)
 
 | Sentiment | Count | Share |
 | --- | --- | --- |
-| Positive | 116 | 49% |
+| Positive | 123 | 50% |
 | Negative | 4 | 2% |
-| Neutral | 113 | 48% |
+| Neutral | 113 | 46% |
 | Mixed | 4 | 2% |
 
 ## 4. Themes (theme_tags)
@@ -89,9 +89,9 @@
 | cloud | 2 |
 | auto | 6 |
 | aerospace | 17 |
-| infrastructure | 4 |
+| infrastructure | 9 |
 | consumer | 5 |
-| other | 146 |
+| other | 148 |
 
 ## 5. Policy angles (policy_angle)
 
@@ -104,7 +104,7 @@
 | National security | 3 |
 | Tariffs | 6 |
 | Tax credits / subsidies | 1 |
-| Policy angle unclear | 204 |
+| Policy angle unclear | 211 |
 
 ## 6. Companies first mentioned in the last 30 days (as of Dec 22, 2026)
 
@@ -247,7 +247,7 @@ _No newly mentioned companies in the last 30 days._
 
 ### NVIDIA Corporation (NVDA, public)
 
-- **Mentions / dates:** 23 mentions, Jul 10, 2025 to Dec 8, 2026
+- **Mentions / dates:** 24 mentions, Jul 10, 2025 to Dec 16, 2026
 - **Context and sentiment:** Neutral, Positive; themes: AI, aerospace, defense, infrastructure, manufacturing, other, semiconductor
 - **Policy angle:** Government contract, Manufacturing reshoring, National security, Tariffs
 - **Possible investment angle:** The demand story for AI compute, models, applications and supporting infrastructure; Aircraft makers, subcontractors and the maintenance supply chain; Companies that benefit from defense orders and budgets; Infrastructure materials, engineering and equipment; US manufacturing, reshoring, and related equipment and construction; The mention itself signals policy attention; More attention on the chip manufacturing, equipment, materials and foundry supply chain (highest relevance score 5/5)
@@ -259,11 +259,11 @@ _No newly mentioned companies in the last 30 days._
 
 ### Alphabet Inc. (Google) (GOOGL, public)
 
-- **Mentions / dates:** 19 mentions, Oct 25, 2024 to Oct 21, 2026
-- **Context and sentiment:** Neutral, Positive; themes: AI, data_center, defense, manufacturing, other
+- **Mentions / dates:** 20 mentions, Oct 25, 2024 to Dec 16, 2026
+- **Context and sentiment:** Neutral, Positive; themes: AI, data_center, defense, infrastructure, manufacturing, other
 - **Policy angle:** Manufacturing reshoring
-- **Possible investment angle:** The demand story for AI compute, models, applications and supporting infrastructure; Data centers, power, cooling, networking and the server supply chain; Companies that benefit from defense orders and budgets; US manufacturing, reshoring, and related equipment and construction; The mention itself signals policy attention (highest relevance score 5/5)
-- **Risks:** Valuations already price in high growth; timing of rollout and monetization is uncertain; Power and land bottlenecks, and the risk of overbuilding; Depends on government budgets and procurement cycles; high political uncertainty; Reliance on subsidies, labor costs, and output falling short of plan; Investment implications need further confirmation
+- **Possible investment angle:** The demand story for AI compute, models, applications and supporting infrastructure; Data centers, power, cooling, networking and the server supply chain; Companies that benefit from defense orders and budgets; Infrastructure materials, engineering and equipment; US manufacturing, reshoring, and related equipment and construction; The mention itself signals policy attention (highest relevance score 5/5)
+- **Risks:** Valuations already price in high growth; timing of rollout and monetization is uncertain; Power and land bottlenecks, and the risk of overbuilding; Depends on government budgets and procurement cycles; high political uncertainty; Depends on legislative funding and how fast it is spent; Reliance on subsidies, labor costs, and output falling short of plan; Investment implications need further confirmation
 - **Representative quotes:**
   - Oct 25, 2024: “But he said, "This McDonald's thing, I want to tell you, it's one of the biggest things we've ever had on Google.” — [source](https://www.presidency.ucsb.edu/documents/interview-the-joe-rogan-experience)
   - Mar 27, 2026: “We won the court case in about 1 hour, and Google Maps changed the name, and it's now the Gulf of America, which it should be, in all fairness.” — [source](https://www.presidency.ucsb.edu/documents/remarks-and-question-and-answer-session-the-future-investment-initiative-priority-miami)
@@ -317,6 +317,30 @@ _No newly mentioned companies in the last 30 days._
   - Feb 7, 2025: “And U.S. Steel will make products which will contribute not only to the United States and Japan, but also to the whole world.” — [source](https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-prime-minister-shigeru-ishiba-japan)
   - Feb 1, 2026: “US steel production exceeds Japan's for first time in 26 years: Trump tariffs, AI data center construction boom lifted industry in 2025: https://asia.nikkei.co…” — [source](https://truthsocial.com/@realDonaldTrump/115995786512051662)
 
+### Anthropic (not listed / unknown, private)
+
+- **Mentions / dates:** 7 mentions, Feb 27, 2026 to Dec 16, 2026
+- **Context and sentiment:** Mixed, Neutral, Positive; themes: AI, defense, infrastructure, other
+- **Policy angle:** Not clear yet
+- **Possible investment angle:** The demand story for AI compute, models, applications and supporting infrastructure; Companies that benefit from defense orders and budgets; Infrastructure materials, engineering and equipment; The mention itself signals policy attention (highest relevance score 5/5)
+- **Risks:** Valuations already price in high growth; timing of rollout and monetization is uncertain; Depends on government budgets and procurement cycles; high political uncertainty; Depends on legislative funding and how fast it is spent; Investment implications need further confirmation
+- **Representative quotes:**
+  - Feb 27, 2026: “Anthropic better get their act together, and be helpful during this phase out period, or I will use the Full Power of the Presidency to make them comply, with …” — [source](https://truthsocial.com/@realDonaldTrump/116144552969293195)
+  - Apr 17, 2026: “Anthropic Who?” — [source](https://www.presidency.ucsb.edu/documents/remarks-and-exchange-with-reporters-upon-arrival-phoenix-arizona-0)
+  - May 1, 2026: “Anthropic Well, only that they had a very good meeting.” — [source](https://www.presidency.ucsb.edu/documents/remarks-exchange-with-reporters-prior-departure-for-middleton-florida)
+
+### Meta Platforms, Inc. (META, public)
+
+- **Mentions / dates:** 7 mentions, Jan 12, 2026 to Dec 16, 2026
+- **Context and sentiment:** Neutral, Positive; themes: energy, infrastructure, other
+- **Policy angle:** Not clear yet
+- **Possible investment angle:** Energy production, the power grid, nuclear, and oil and gas; Infrastructure materials, engineering and equipment; The mention itself signals policy attention (highest relevance score 5/5)
+- **Risks:** Commodity price swings and policy reversals; Depends on legislative funding and how fast it is spent; Investment implications need further confirmation
+- **Representative quotes:**
+  - Jan 12, 2026: “Congratulations to DINA POWELL MCCORMICK, WHO HAS JUST BEEN NAMED THE NEW PRESIDENT OF META.” — [source](https://truthsocial.com/@realDonaldTrump/115882511750475574)
+  - Jul 15, 2026: “But Dina has been—she's been amazing—and she's gotten a very nice position as the president of Meta, working with a very good guy.” — [source](https://www.presidency.ucsb.edu/documents/remarks-the-pennsylvania-defense-and-innovation-summit-carlisle-pennsylvania)
+  - Jul 23, 2026: “In Louisiana—there's a guy looks like he's from Louisiana, to me—[ Laughter ]—public school teachers in Richard—so, think of that—Richland Parish are getting a…” — [source](https://www.presidency.ucsb.edu/documents/remarks-roundtable-discussion-the-ratepayer-protection-pledge)
+
 ### SpaceX (not listed / unknown, private)
 
 - **Mentions / dates:** 7 mentions, Feb 14, 2025 to Oct 19, 2026
@@ -328,18 +352,6 @@ _No newly mentioned companies in the last 30 days._
   - Feb 14, 2025: “Mr. Hannity. —— with PayPal and how you became involved in Tesla and SpaceX and Neuralink—and all these—— Senior Adviser Musk.” — [source](https://www.presidency.ucsb.edu/documents/interview-with-sean-hannity-the-fox-news-channels-sean-hannity-show)
   - Jul 6, 2026: “SpaceX Chief Executive Officer Elon R.” — [source](https://www.presidency.ucsb.edu/documents/remarks-the-trump-accounts-childrens-savings-program-and-exchange-with-reporters)
   - Jul 8, 2026: “Their Gift of 325 Million Dollars of SpaceX Stock is greatly appreciated by all.” — [source](https://truthsocial.com/@realDonaldTrump/116887463214588151)
-
-### Anthropic (not listed / unknown, private)
-
-- **Mentions / dates:** 6 mentions, Feb 27, 2026 to Sep 27, 2026
-- **Context and sentiment:** Mixed, Neutral; themes: AI, defense, other
-- **Policy angle:** Not clear yet
-- **Possible investment angle:** The demand story for AI compute, models, applications and supporting infrastructure; Companies that benefit from defense orders and budgets; The mention itself signals policy attention (highest relevance score 5/5)
-- **Risks:** Valuations already price in high growth; timing of rollout and monetization is uncertain; Depends on government budgets and procurement cycles; high political uncertainty; Investment implications need further confirmation
-- **Representative quotes:**
-  - Feb 27, 2026: “Anthropic better get their act together, and be helpful during this phase out period, or I will use the Full Power of the Presidency to make them comply, with …” — [source](https://truthsocial.com/@realDonaldTrump/116144552969293195)
-  - Apr 17, 2026: “Anthropic Who?” — [source](https://www.presidency.ucsb.edu/documents/remarks-and-exchange-with-reporters-upon-arrival-phoenix-arizona-0)
-  - May 1, 2026: “Anthropic Well, only that they had a very good meeting.” — [source](https://www.presidency.ucsb.edu/documents/remarks-exchange-with-reporters-prior-departure-for-middleton-florida)
 
 ### Lockheed Martin Corporation (LMT, public)
 
@@ -353,21 +365,9 @@ _No newly mentioned companies in the last 30 days._
   - Mar 19, 2026: “Lockheed is building five or six factories.” — [source](https://www.presidency.ucsb.edu/documents/remarks-prior-meeting-with-prime-minister-takaichi-sanae-japan-and-exchange-with-reporters)
   - Jul 8, 2026: “And just today, at the summit, we announced $3 billion of new defense investments with U.S. companies, and Lockheed Martin will establish a world-class Patriot…” — [source](https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-ankara-turkey)
 
-### Meta Platforms, Inc. (META, public)
-
-- **Mentions / dates:** 6 mentions, Jan 12, 2026 to Sep 29, 2026
-- **Context and sentiment:** Neutral, Positive; themes: energy, other
-- **Policy angle:** Not clear yet
-- **Possible investment angle:** Energy production, the power grid, nuclear, and oil and gas; The mention itself signals policy attention (highest relevance score 5/5)
-- **Risks:** Commodity price swings and policy reversals; Investment implications need further confirmation
-- **Representative quotes:**
-  - Jan 12, 2026: “Congratulations to DINA POWELL MCCORMICK, WHO HAS JUST BEEN NAMED THE NEW PRESIDENT OF META.” — [source](https://truthsocial.com/@realDonaldTrump/115882511750475574)
-  - Jul 15, 2026: “But Dina has been—she's been amazing—and she's gotten a very nice position as the president of Meta, working with a very good guy.” — [source](https://www.presidency.ucsb.edu/documents/remarks-the-pennsylvania-defense-and-innovation-summit-carlisle-pennsylvania)
-  - Jul 23, 2026: “In Louisiana—there's a guy looks like he's from Louisiana, to me—[ Laughter ]—public school teachers in Richard—so, think of that—Richland Parish are getting a…” — [source](https://www.presidency.ucsb.edu/documents/remarks-roundtable-discussion-the-ratepayer-protection-pledge)
-
 ### Microsoft Corporation (MSFT, public)
 
-- **Mentions / dates:** 5 mentions, Jan 12, 2026 to Oct 8, 2026
+- **Mentions / dates:** 6 mentions, Jan 12, 2026 to Dec 16, 2026
 - **Context and sentiment:** Neutral, Positive; themes: AI, cloud, energy, other
 - **Policy angle:** Not clear yet
 - **Possible investment angle:** The demand story for AI compute, models, applications and supporting infrastructure; Cloud computing and enterprise IT spending; Energy production, the power grid, nuclear, and oil and gas; The mention itself signals policy attention (highest relevance score 5/5)
@@ -388,6 +388,18 @@ _No newly mentioned companies in the last 30 days._
   - Mar 3, 2025: “Today, Taiwan Semiconductor is announcing that they will be investing at least $100 billion in new capital in the United States over the next short period of t…” — [source](https://www.whitehouse.gov/articles/2025/03/another-historic-investment-secured-under-president-trump/)
   - Apr 23, 2026: “TSMC, $165 billion.” — [source](https://www.presidency.ucsb.edu/documents/remarks-health-care-costs-and-affordability-and-exchange-with-reporters)
   - Jul 17, 2026: “Now, TSMC, the largest Leading Edge Semiconductor Chip Manufacturer in the World, has announced an additional 100 Billion Dollar Investment in their Semiconduc…” — [source](https://truthsocial.com/@realDonaldTrump/116936972968744613)
+
+### Amazon.com, Inc. (AMZN, public)
+
+- **Mentions / dates:** 4 mentions, Dec 30, 2025 to Dec 16, 2026
+- **Context and sentiment:** Neutral, Positive; themes: AI, infrastructure, other
+- **Policy angle:** Not clear yet
+- **Possible investment angle:** The demand story for AI compute, models, applications and supporting infrastructure; Infrastructure materials, engineering and equipment; The mention itself signals policy attention (highest relevance score 5/5)
+- **Risks:** Valuations already price in high growth; timing of rollout and monetization is uncertain; Depends on legislative funding and how fast it is spent; Investment implications need further confirmation
+- **Representative quotes:**
+  - Dec 30, 2025: “Amazon to invest up to $50B to build AI infrastructure for US government agencies: https://www.foxbusiness.com/markets/amazon-invest-up-50b-build-ai-infrastruc…” — [source](https://truthsocial.com/@realDonaldTrump/115810597668691530)
+  - May 18, 2026: “At Amazon Pharmacy, it's been our mission to build a pharmacy with price transparency from day one, and it's been our mission to make sure that Americans who n…” — [source](https://www.presidency.ucsb.edu/documents/remarks-health-care-costs-and-affordability-and-exchange-with-reporters-0)
+  - Jul 24, 2026: “After having fined Apple, for no reason at all, 15 Billion Dollars, Meta, 3 Billion Dollars, Amazon 2.5 Billion Dollars, and many others, we have just been inf…” — [source](https://truthsocial.com/@realDonaldTrump/116976043318889040)
 
 ### International Business Machines (IBM) (IBM, public)
 
@@ -413,18 +425,6 @@ _No newly mentioned companies in the last 30 days._
   - Jul 6, 2026: “And in some cases, they are adding them to the employee benefit packages, including Uber, Wells Fargo, Goldman Sachs, Visa, Robinhood, Mastercard, Intel, IBM, …” — [source](https://www.presidency.ucsb.edu/documents/remarks-rose-garden-club-lunch)
   - Oct 8, 2026: “You can clap for him. [ Applause ] Jensen designed microprocessors and [at; White House correction] AMD and graphic chips at LSI Logic before cofounding NVIDIA…” — [source](https://www.presidency.ucsb.edu/documents/remarks-presenting-the-national-medal-science-and-national-medals-technology-and)
 
-### Amazon.com, Inc. (AMZN, public)
-
-- **Mentions / dates:** 3 mentions, Dec 30, 2025 to Jul 24, 2026
-- **Context and sentiment:** Neutral, Positive; themes: AI, infrastructure, other
-- **Policy angle:** Not clear yet
-- **Possible investment angle:** The demand story for AI compute, models, applications and supporting infrastructure; Infrastructure materials, engineering and equipment; The mention itself signals policy attention (highest relevance score 5/5)
-- **Risks:** Valuations already price in high growth; timing of rollout and monetization is uncertain; Depends on legislative funding and how fast it is spent; Investment implications need further confirmation
-- **Representative quotes:**
-  - Dec 30, 2025: “Amazon to invest up to $50B to build AI infrastructure for US government agencies: https://www.foxbusiness.com/markets/amazon-invest-up-50b-build-ai-infrastruc…” — [source](https://truthsocial.com/@realDonaldTrump/115810597668691530)
-  - May 18, 2026: “At Amazon Pharmacy, it's been our mission to build a pharmacy with price transparency from day one, and it's been our mission to make sure that Americans who n…” — [source](https://www.presidency.ucsb.edu/documents/remarks-health-care-costs-and-affordability-and-exchange-with-reporters-0)
-  - Jul 24, 2026: “After having fined Apple, for no reason at all, 15 Billion Dollars, Meta, 3 Billion Dollars, Amazon 2.5 Billion Dollars, and many others, we have just been inf…” — [source](https://truthsocial.com/@realDonaldTrump/116976043318889040)
-
 ### Tesla, Inc. (TSLA, public)
 
 - **Mentions / dates:** 3 mentions, Feb 14, 2025 to Oct 16, 2026
@@ -448,6 +448,17 @@ _No newly mentioned companies in the last 30 days._
   - Dec 2, 2024: “I am totally against the once great and powerful U.S. Steel being bought by a foreign company, in this case Nippon Steel of Japan.” — [source](https://www.cnn.com/2024/12/02/business/trump-block-us-nippon-steel-hnk-intl/index.html)
   - Feb 7, 2025: “On the economic field, there is the acquisition of U.S. Steel by Nippon Steel.” — [source](https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-prime-minister-shigeru-ishiba-japan)
 
+### OpenAI (not listed / unknown, private)
+
+- **Mentions / dates:** 2 mentions, Sep 29, 2026 to Dec 16, 2026
+- **Context and sentiment:** Neutral, Positive; themes: AI, infrastructure
+- **Policy angle:** Not clear yet
+- **Possible investment angle:** The demand story for AI compute, models, applications and supporting infrastructure; Infrastructure materials, engineering and equipment (highest relevance score 5/5)
+- **Risks:** Valuations already price in high growth; timing of rollout and monetization is uncertain; Depends on legislative funding and how fast it is spent
+- **Representative quotes:**
+  - Sep 29, 2026: “We—so we build artificial intelligence because—— This is OpenAI.” — [source](https://www.presidency.ucsb.edu/documents/remarks-following-meeting-artificial-intelligence-and-exchange-with-reporters)
+  - Dec 16, 2026: “Working in conjunction with my Super Intelligence Force (SIF), Anthropic, Google, Meta, NVIDIA, OpenAI, and SpaceXSI, have been quickly and efficiently deliver…” — [source](https://truthsocial.com/@realDonaldTrump/117798663181191821)
+
 ### The Coca-Cola Company (KO, public)
 
 - **Mentions / dates:** 2 mentions, Jul 16, 2025 to May 1, 2026
@@ -468,16 +479,6 @@ _No newly mentioned companies in the last 30 days._
 - **Risks:** Reliance on subsidies, labor costs, and output falling short of plan; Long capex payback, slow capacity ramp-up, and geopolitical export-control risk
 - **Representative quotes:**
   - Jun 23, 2026: “Nokia is investing $30 million to expand its semiconductor testing and packaging operations.” — [source](https://www.presidency.ucsb.edu/documents/remarks-affordability-macungie-pennsylvania)
-
-### OpenAI (not listed / unknown, private)
-
-- **Mentions / dates:** 1 mention, Sep 29, 2026 to Sep 29, 2026
-- **Context and sentiment:** Neutral; themes: AI
-- **Policy angle:** Not clear yet
-- **Possible investment angle:** The demand story for AI compute, models, applications and supporting infrastructure (highest relevance score 5/5)
-- **Risks:** Valuations already price in high growth; timing of rollout and monetization is uncertain
-- **Representative quotes:**
-  - Sep 29, 2026: “We—so we build artificial intelligence because—— This is OpenAI.” — [source](https://www.presidency.ucsb.edu/documents/remarks-following-meeting-artificial-intelligence-and-exchange-with-reporters)
 
 ### Oracle Corporation (ORCL, public)
 
