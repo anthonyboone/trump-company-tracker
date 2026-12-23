@@ -1,6 +1,6 @@
 # Trump Company Mention Tracker — Research Report
 
-*Generated Dec 23, 2026, 12:27 PM ET | Total records: **244***
+*Generated Dec 23, 2026, 4:24 PM ET | Total records: **244***
 
 > **Disclaimer:** This report only collects Donald Trump's public statements that name specific companies, tracked as *attention and policy signals* for investment research. **Trump's statements are not a recommendation to buy or sell anything.** There is often a wide gap between what he says and actual orders, contracts, earnings and valuations, and his positions can reverse. Verify any investment decision independently against filings, orders, cash flow, valuation and industry fundamentals. The data is extracted by heuristic rules and can be wrong; check `exact_quote` and `source_url` before relying on it.
 
