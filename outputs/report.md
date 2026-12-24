@@ -1,6 +1,6 @@
 # Trump Company Mention Tracker — Research Report
 
-*Generated Dec 23, 2026, 4:24 PM ET | Total records: **244***
+*Generated Dec 24, 2026, 6:36 AM ET | Total records: **245***
 
 > **Disclaimer:** This report only collects Donald Trump's public statements that name specific companies, tracked as *attention and policy signals* for investment research. **Trump's statements are not a recommendation to buy or sell anything.** There is often a wide gap between what he says and actual orders, contracts, earnings and valuations, and his positions can reverse. Verify any investment decision independently against filings, orders, cash flow, valuation and industry fundamentals. The data is extracted by heuristic rules and can be wrong; check `exact_quote` and `source_url` before relying on it.
 
@@ -13,7 +13,7 @@
 | 2016 | 1 |
 | 2024 | 4 |
 | 2025 | 22 |
-| 2026 | 217 |
+| 2026 | 218 |
 
 **By month:**
 
@@ -40,13 +40,13 @@
 | September 2026 | 30 |
 | October 2026 | 33 |
 | November 2026 | 5 |
-| December 2026 | 10 |
+| December 2026 | 11 |
 
 ## 2. Most-mentioned companies (Top 20)
 
 | # | Company | Ticker | Mentions |
 | --- | --- | --- | --- |
-| 1 | The Boeing Company | BA | 30 |
+| 1 | The Boeing Company | BA | 31 |
 | 2 | Apple Inc. | AAPL | 27 |
 | 3 | NVIDIA Corporation | NVDA | 24 |
 | 4 | Intel Corporation | INTC | 24 |
@@ -71,7 +71,7 @@
 
 | Sentiment | Count | Share |
 | --- | --- | --- |
-| Positive | 123 | 50% |
+| Positive | 124 | 51% |
 | Negative | 4 | 2% |
 | Neutral | 113 | 46% |
 | Mixed | 4 | 2% |
@@ -91,7 +91,7 @@
 | aerospace | 17 |
 | infrastructure | 9 |
 | consumer | 5 |
-| other | 148 |
+| other | 149 |
 
 ## 5. Policy angles (policy_angle)
 
@@ -104,9 +104,9 @@
 | National security | 3 |
 | Tariffs | 6 |
 | Tax credits / subsidies | 1 |
-| Policy angle unclear | 211 |
+| Policy angle unclear | 212 |
 
-## 6. Companies first mentioned in the last 30 days (as of Dec 23, 2026)
+## 6. Companies first mentioned in the last 30 days (as of Dec 24, 2026)
 
 _No newly mentioned companies in the last 30 days._
 
@@ -211,7 +211,7 @@ _No newly mentioned companies in the last 30 days._
 
 ### The Boeing Company (BA, public)
 
-- **Mentions / dates:** 30 mentions, Dec 6, 2016 to Oct 19, 2026
+- **Mentions / dates:** 31 mentions, Dec 6, 2016 to Dec 23, 2026
 - **Context and sentiment:** Negative, Neutral, Positive; themes: aerospace, defense, energy, infrastructure, manufacturing, other
 - **Policy angle:** Government contract, Tariffs
 - **Possible investment angle:** Aircraft makers, subcontractors and the maintenance supply chain; Companies that benefit from defense orders and budgets; Energy production, the power grid, nuclear, and oil and gas; Infrastructure materials, engineering and equipment; US manufacturing, reshoring, and related equipment and construction; The mention itself signals policy attention (highest relevance score 5/5)
