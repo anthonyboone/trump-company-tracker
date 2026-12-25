@@ -1,6 +1,6 @@
 # Trump Company Mention Tracker — Research Report
 
-*Generated Dec 25, 2026, 6:36 AM ET | Total records: **251***
+*Generated Dec 25, 2026, 12:16 PM ET | Total records: **252***
 
 > **Disclaimer:** This report only collects Donald Trump's public statements that name specific companies, tracked as *attention and policy signals* for investment research. **Trump's statements are not a recommendation to buy or sell anything.** There is often a wide gap between what he says and actual orders, contracts, earnings and valuations, and his positions can reverse. Verify any investment decision independently against filings, orders, cash flow, valuation and industry fundamentals. The data is extracted by heuristic rules and can be wrong; check `exact_quote` and `source_url` before relying on it.
 
@@ -13,7 +13,7 @@
 | 2016 | 1 |
 | 2024 | 4 |
 | 2025 | 22 |
-| 2026 | 224 |
+| 2026 | 225 |
 
 **By month:**
 
@@ -38,7 +38,7 @@
 | July 2026 | 43 |
 | August 2026 | 22 |
 | September 2026 | 30 |
-| October 2026 | 39 |
+| October 2026 | 40 |
 | November 2026 | 5 |
 | December 2026 | 11 |
 
@@ -55,9 +55,9 @@
 | 7 | Dell Technologies Inc. | DELL | 18 |
 | 8 | Micron Technology, Inc. | MU | 13 |
 | 9 | Meta Platforms, Inc. | META | 8 |
-| 10 | United States Steel Corporation | X | 8 |
-| 11 | Anthropic | — | 7 |
-| 12 | SpaceX | — | 7 |
+| 10 | SpaceX | — | 8 |
+| 11 | United States Steel Corporation | X | 8 |
+| 12 | Anthropic | — | 7 |
 | 13 | Microsoft Corporation | MSFT | 6 |
 | 14 | Lockheed Martin Corporation | LMT | 6 |
 | 15 | Taiwan Semiconductor Manufacturing Company (TSMC) | TSM | 5 |
@@ -73,7 +73,7 @@
 | --- | --- | --- |
 | Positive | 125 | 50% |
 | Negative | 4 | 2% |
-| Neutral | 118 | 47% |
+| Neutral | 119 | 47% |
 | Mixed | 4 | 2% |
 
 ## 4. Themes (theme_tags)
@@ -91,7 +91,7 @@
 | aerospace | 17 |
 | infrastructure | 9 |
 | consumer | 5 |
-| other | 153 |
+| other | 154 |
 
 ## 5. Policy angles (policy_angle)
 
@@ -104,7 +104,7 @@
 | National security | 3 |
 | Tariffs | 6 |
 | Tax credits / subsidies | 1 |
-| Policy angle unclear | 218 |
+| Policy angle unclear | 219 |
 
 ## 6. Companies first mentioned in the last 30 days (as of Dec 25, 2026)
 
@@ -319,6 +319,18 @@ _No newly mentioned companies in the last 30 days._
   - Jul 15, 2026: “But Dina has been—she's been amazing—and she's gotten a very nice position as the president of Meta, working with a very good guy.” — [source](https://www.presidency.ucsb.edu/documents/remarks-the-pennsylvania-defense-and-innovation-summit-carlisle-pennsylvania)
   - Jul 23, 2026: “In Louisiana—there's a guy looks like he's from Louisiana, to me—[ Laughter ]—public school teachers in Richard—so, think of that—Richland Parish are getting a…” — [source](https://www.presidency.ucsb.edu/documents/remarks-roundtable-discussion-the-ratepayer-protection-pledge)
 
+### SpaceX (not listed / unknown, private)
+
+- **Mentions / dates:** 8 mentions, Feb 14, 2025 to Oct 22, 2026
+- **Context and sentiment:** Neutral, Positive; themes: other
+- **Policy angle:** Not clear yet
+- **Possible investment angle:** The mention itself signals policy attention (highest relevance score 3/5)
+- **Risks:** Investment implications need further confirmation
+- **Representative quotes:**
+  - Feb 14, 2025: “Mr. Hannity. —— with PayPal and how you became involved in Tesla and SpaceX and Neuralink—and all these—— Senior Adviser Musk.” — [source](https://www.presidency.ucsb.edu/documents/interview-with-sean-hannity-the-fox-news-channels-sean-hannity-show)
+  - Jul 6, 2026: “SpaceX Chief Executive Officer Elon R.” — [source](https://www.presidency.ucsb.edu/documents/remarks-the-trump-accounts-childrens-savings-program-and-exchange-with-reporters)
+  - Jul 8, 2026: “Their Gift of 325 Million Dollars of SpaceX Stock is greatly appreciated by all.” — [source](https://truthsocial.com/@realDonaldTrump/116887463214588151)
+
 ### United States Steel Corporation (X, public)
 
 - **Mentions / dates:** 8 mentions, Dec 2, 2024 to Oct 2, 2026
@@ -342,18 +354,6 @@ _No newly mentioned companies in the last 30 days._
   - Feb 27, 2026: “Anthropic better get their act together, and be helpful during this phase out period, or I will use the Full Power of the Presidency to make them comply, with …” — [source](https://truthsocial.com/@realDonaldTrump/116144552969293195)
   - Apr 17, 2026: “Anthropic Who?” — [source](https://www.presidency.ucsb.edu/documents/remarks-and-exchange-with-reporters-upon-arrival-phoenix-arizona-0)
   - May 1, 2026: “Anthropic Well, only that they had a very good meeting.” — [source](https://www.presidency.ucsb.edu/documents/remarks-exchange-with-reporters-prior-departure-for-middleton-florida)
-
-### SpaceX (not listed / unknown, private)
-
-- **Mentions / dates:** 7 mentions, Feb 14, 2025 to Oct 19, 2026
-- **Context and sentiment:** Neutral, Positive; themes: other
-- **Policy angle:** Not clear yet
-- **Possible investment angle:** The mention itself signals policy attention (highest relevance score 3/5)
-- **Risks:** Investment implications need further confirmation
-- **Representative quotes:**
-  - Feb 14, 2025: “Mr. Hannity. —— with PayPal and how you became involved in Tesla and SpaceX and Neuralink—and all these—— Senior Adviser Musk.” — [source](https://www.presidency.ucsb.edu/documents/interview-with-sean-hannity-the-fox-news-channels-sean-hannity-show)
-  - Jul 6, 2026: “SpaceX Chief Executive Officer Elon R.” — [source](https://www.presidency.ucsb.edu/documents/remarks-the-trump-accounts-childrens-savings-program-and-exchange-with-reporters)
-  - Jul 8, 2026: “Their Gift of 325 Million Dollars of SpaceX Stock is greatly appreciated by all.” — [source](https://truthsocial.com/@realDonaldTrump/116887463214588151)
 
 ### Lockheed Martin Corporation (LMT, public)
 
