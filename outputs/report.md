@@ -1,6 +1,6 @@
 # Trump Company Mention Tracker — Research Report
 
-*Generated Dec 24, 2026, 4:21 PM ET | Total records: **245***
+*Generated Dec 25, 2026, 6:36 AM ET | Total records: **251***
 
 > **Disclaimer:** This report only collects Donald Trump's public statements that name specific companies, tracked as *attention and policy signals* for investment research. **Trump's statements are not a recommendation to buy or sell anything.** There is often a wide gap between what he says and actual orders, contracts, earnings and valuations, and his positions can reverse. Verify any investment decision independently against filings, orders, cash flow, valuation and industry fundamentals. The data is extracted by heuristic rules and can be wrong; check `exact_quote` and `source_url` before relying on it.
 
@@ -13,7 +13,7 @@
 | 2016 | 1 |
 | 2024 | 4 |
 | 2025 | 22 |
-| 2026 | 218 |
+| 2026 | 224 |
 
 **By month:**
 
@@ -38,7 +38,7 @@
 | July 2026 | 43 |
 | August 2026 | 22 |
 | September 2026 | 30 |
-| October 2026 | 33 |
+| October 2026 | 39 |
 | November 2026 | 5 |
 | December 2026 | 11 |
 
@@ -46,16 +46,16 @@
 
 | # | Company | Ticker | Mentions |
 | --- | --- | --- | --- |
-| 1 | The Boeing Company | BA | 31 |
-| 2 | Apple Inc. | AAPL | 27 |
+| 1 | The Boeing Company | BA | 32 |
+| 2 | Apple Inc. | AAPL | 28 |
 | 3 | NVIDIA Corporation | NVDA | 24 |
 | 4 | Intel Corporation | INTC | 24 |
-| 5 | Alphabet Inc. (Google) | GOOGL | 20 |
-| 6 | Dell Technologies Inc. | DELL | 18 |
-| 7 | General Motors Company | GM | 17 |
+| 5 | Alphabet Inc. (Google) | GOOGL | 22 |
+| 6 | General Motors Company | GM | 18 |
+| 7 | Dell Technologies Inc. | DELL | 18 |
 | 8 | Micron Technology, Inc. | MU | 13 |
-| 9 | United States Steel Corporation | X | 8 |
-| 10 | Meta Platforms, Inc. | META | 7 |
+| 9 | Meta Platforms, Inc. | META | 8 |
+| 10 | United States Steel Corporation | X | 8 |
 | 11 | Anthropic | — | 7 |
 | 12 | SpaceX | — | 7 |
 | 13 | Microsoft Corporation | MSFT | 6 |
@@ -71,9 +71,9 @@
 
 | Sentiment | Count | Share |
 | --- | --- | --- |
-| Positive | 124 | 51% |
+| Positive | 125 | 50% |
 | Negative | 4 | 2% |
-| Neutral | 113 | 46% |
+| Neutral | 118 | 47% |
 | Mixed | 4 | 2% |
 
 ## 4. Themes (theme_tags)
@@ -81,17 +81,17 @@
 | Theme | Count |
 | --- | --- |
 | AI | 11 |
-| data_center | 2 |
+| data_center | 3 |
 | defense | 14 |
 | energy | 9 |
-| manufacturing | 32 |
+| manufacturing | 33 |
 | semiconductor | 26 |
 | cloud | 2 |
 | auto | 6 |
 | aerospace | 17 |
 | infrastructure | 9 |
 | consumer | 5 |
-| other | 149 |
+| other | 153 |
 
 ## 5. Policy angles (policy_angle)
 
@@ -104,9 +104,9 @@
 | National security | 3 |
 | Tariffs | 6 |
 | Tax credits / subsidies | 1 |
-| Policy angle unclear | 212 |
+| Policy angle unclear | 218 |
 
-## 6. Companies first mentioned in the last 30 days (as of Dec 24, 2026)
+## 6. Companies first mentioned in the last 30 days (as of Dec 25, 2026)
 
 _No newly mentioned companies in the last 30 days._
 
@@ -117,6 +117,8 @@ _No newly mentioned companies in the last 30 days._
 | Dec 4, 2026 | Taiwan Semiconductor Manufacturing Company (TSMC) | TSM | 5 | Positive | Policy angle unclear | It is an Honor to be with Chairman and CEO of Taiwan Semiconductor Manufacturing Company,… | [link](https://truthsocial.com/@realDonaldTrump/117729446464084522) |
 | Dec 3, 2026 | NVIDIA Corporation | NVDA | 5 | Positive | Policy angle unclear | The investigation of NVIDIA and its leadership should be strong, tough, and concise, but … | [link](https://truthsocial.com/@realDonaldTrump/117723302346950955) |
 | Nov 23, 2026 | NVIDIA Corporation | NVDA | 5 | Positive | Government contract | Separately, NVIDIA should continue its thorough internal investigation of the Company's c… | [link](https://truthsocial.com/@realDonaldTrump/117666141823845971) |
+| Oct 25, 2026 | General Motors Company | GM | 5 | Neutral | Policy angle unclear | Stellantis is building a new $400 million factory here in your State, Ford is pouring $3 … | [link](https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-for-michigan-republican-candidates-port-huron-michigan) |
+| Oct 24, 2026 | Meta Platforms, Inc. | META | 5 | Neutral | Policy angle unclear | And then the company—I think it was Meta—they agreed to pay everybody $10,000, and they w… | [link](https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-for-georgia-republican-candidates-perry-georgia) |
 | Oct 21, 2026 | Apple Inc. | AAPL | 5 | Neutral | Policy angle unclear | TRUMP Apple commits up to $100 million for US titanium in domestic manufacturing push: ht… | [link](https://truthsocial.com/@realDonaldTrump/117482204261904691) |
 | Oct 20, 2026 | Intel Corporation | INTC | 5 | Mixed | Policy angle unclear | And you know, we have—so we went from being the chip company—we had the Intel; we have al… | [link](https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-for-north-carolina-republican-candidates-greenville-north-carolina) |
 | Oct 19, 2026 | The Boeing Company | BA | 5 | Positive | Tariffs | Here in Kansas, the pharmaceutical company, Merck, is investing nearly 1 Billion Dollars … | [link](https://truthsocial.com/@realDonaldTrump/117470533012557706) |
@@ -211,7 +213,7 @@ _No newly mentioned companies in the last 30 days._
 
 ### The Boeing Company (BA, public)
 
-- **Mentions / dates:** 31 mentions, Dec 6, 2016 to Dec 23, 2026
+- **Mentions / dates:** 32 mentions, Dec 6, 2016 to Dec 23, 2026
 - **Context and sentiment:** Negative, Neutral, Positive; themes: aerospace, defense, energy, infrastructure, manufacturing, other
 - **Policy angle:** Government contract, Tariffs
 - **Possible investment angle:** Aircraft makers, subcontractors and the maintenance supply chain; Companies that benefit from defense orders and budgets; Energy production, the power grid, nuclear, and oil and gas; Infrastructure materials, engineering and equipment; US manufacturing, reshoring, and related equipment and construction; The mention itself signals policy attention (highest relevance score 5/5)
@@ -223,7 +225,7 @@ _No newly mentioned companies in the last 30 days._
 
 ### Apple Inc. (AAPL, public)
 
-- **Mentions / dates:** 27 mentions, Oct 25, 2024 to Nov 12, 2026
+- **Mentions / dates:** 28 mentions, Oct 25, 2024 to Nov 12, 2026
 - **Context and sentiment:** Negative, Neutral, Positive; themes: aerospace, consumer, defense, manufacturing, other, semiconductor
 - **Policy angle:** Government contract, Manufacturing reshoring
 - **Possible investment angle:** Aircraft makers, subcontractors and the maintenance supply chain; Brand awareness and shifts in consumer demand; Companies that benefit from defense orders and budgets; US manufacturing, reshoring, and related equipment and construction; The mention itself signals policy attention; More attention on the chip manufacturing, equipment, materials and foundry supply chain (highest relevance score 5/5)
@@ -259,7 +261,7 @@ _No newly mentioned companies in the last 30 days._
 
 ### Alphabet Inc. (Google) (GOOGL, public)
 
-- **Mentions / dates:** 20 mentions, Oct 25, 2024 to Dec 16, 2026
+- **Mentions / dates:** 22 mentions, Oct 25, 2024 to Dec 16, 2026
 - **Context and sentiment:** Neutral, Positive; themes: AI, data_center, defense, infrastructure, manufacturing, other
 - **Policy angle:** Manufacturing reshoring
 - **Possible investment angle:** The demand story for AI compute, models, applications and supporting infrastructure; Data centers, power, cooling, networking and the server supply chain; Companies that benefit from defense orders and budgets; Infrastructure materials, engineering and equipment; US manufacturing, reshoring, and related equipment and construction; The mention itself signals policy attention (highest relevance score 5/5)
@@ -283,7 +285,7 @@ _No newly mentioned companies in the last 30 days._
 
 ### General Motors Company (GM, public)
 
-- **Mentions / dates:** 17 mentions, May 4, 2025 to Oct 10, 2026
+- **Mentions / dates:** 18 mentions, May 4, 2025 to Oct 25, 2026
 - **Context and sentiment:** Neutral, Positive; themes: auto, manufacturing, other
 - **Policy angle:** Manufacturing reshoring, Tariffs
 - **Possible investment angle:** Automakers, parts suppliers and the shift to EVs; US manufacturing, reshoring, and related equipment and construction; The mention itself signals policy attention (highest relevance score 5/5)
@@ -304,6 +306,18 @@ _No newly mentioned companies in the last 30 days._
   - Apr 23, 2026: “We had Micron, $200 billion.” — [source](https://www.presidency.ucsb.edu/documents/remarks-health-care-costs-and-affordability-and-exchange-with-reporters)
   - May 12, 2026: “It is an Honor to have Jensen, Elon, Tim Apple, Larry Fink, Stephen Schwarzmann, Kelly Ortberg (Boeing), Brian Sikes (Cargill), Jane Fraser (Citi), Larry Culp …” — [source](https://truthsocial.com/@realDonaldTrump/116565066757116256)
   - May 22, 2026: “And Micron—boy, Micron is great.” — [source](https://www.presidency.ucsb.edu/documents/remarks-the-national-economy-suffern-new-york)
+
+### Meta Platforms, Inc. (META, public)
+
+- **Mentions / dates:** 8 mentions, Jan 12, 2026 to Dec 16, 2026
+- **Context and sentiment:** Neutral, Positive; themes: data_center, energy, infrastructure, other
+- **Policy angle:** Not clear yet
+- **Possible investment angle:** Data centers, power, cooling, networking and the server supply chain; Energy production, the power grid, nuclear, and oil and gas; Infrastructure materials, engineering and equipment; The mention itself signals policy attention (highest relevance score 5/5)
+- **Risks:** Power and land bottlenecks, and the risk of overbuilding; Commodity price swings and policy reversals; Depends on legislative funding and how fast it is spent; Investment implications need further confirmation
+- **Representative quotes:**
+  - Jan 12, 2026: “Congratulations to DINA POWELL MCCORMICK, WHO HAS JUST BEEN NAMED THE NEW PRESIDENT OF META.” — [source](https://truthsocial.com/@realDonaldTrump/115882511750475574)
+  - Jul 15, 2026: “But Dina has been—she's been amazing—and she's gotten a very nice position as the president of Meta, working with a very good guy.” — [source](https://www.presidency.ucsb.edu/documents/remarks-the-pennsylvania-defense-and-innovation-summit-carlisle-pennsylvania)
+  - Jul 23, 2026: “In Louisiana—there's a guy looks like he's from Louisiana, to me—[ Laughter ]—public school teachers in Richard—so, think of that—Richland Parish are getting a…” — [source](https://www.presidency.ucsb.edu/documents/remarks-roundtable-discussion-the-ratepayer-protection-pledge)
 
 ### United States Steel Corporation (X, public)
 
@@ -328,18 +342,6 @@ _No newly mentioned companies in the last 30 days._
   - Feb 27, 2026: “Anthropic better get their act together, and be helpful during this phase out period, or I will use the Full Power of the Presidency to make them comply, with …” — [source](https://truthsocial.com/@realDonaldTrump/116144552969293195)
   - Apr 17, 2026: “Anthropic Who?” — [source](https://www.presidency.ucsb.edu/documents/remarks-and-exchange-with-reporters-upon-arrival-phoenix-arizona-0)
   - May 1, 2026: “Anthropic Well, only that they had a very good meeting.” — [source](https://www.presidency.ucsb.edu/documents/remarks-exchange-with-reporters-prior-departure-for-middleton-florida)
-
-### Meta Platforms, Inc. (META, public)
-
-- **Mentions / dates:** 7 mentions, Jan 12, 2026 to Dec 16, 2026
-- **Context and sentiment:** Neutral, Positive; themes: energy, infrastructure, other
-- **Policy angle:** Not clear yet
-- **Possible investment angle:** Energy production, the power grid, nuclear, and oil and gas; Infrastructure materials, engineering and equipment; The mention itself signals policy attention (highest relevance score 5/5)
-- **Risks:** Commodity price swings and policy reversals; Depends on legislative funding and how fast it is spent; Investment implications need further confirmation
-- **Representative quotes:**
-  - Jan 12, 2026: “Congratulations to DINA POWELL MCCORMICK, WHO HAS JUST BEEN NAMED THE NEW PRESIDENT OF META.” — [source](https://truthsocial.com/@realDonaldTrump/115882511750475574)
-  - Jul 15, 2026: “But Dina has been—she's been amazing—and she's gotten a very nice position as the president of Meta, working with a very good guy.” — [source](https://www.presidency.ucsb.edu/documents/remarks-the-pennsylvania-defense-and-innovation-summit-carlisle-pennsylvania)
-  - Jul 23, 2026: “In Louisiana—there's a guy looks like he's from Louisiana, to me—[ Laughter ]—public school teachers in Richard—so, think of that—Richland Parish are getting a…” — [source](https://www.presidency.ucsb.edu/documents/remarks-roundtable-discussion-the-ratepayer-protection-pledge)
 
 ### SpaceX (not listed / unknown, private)
 
